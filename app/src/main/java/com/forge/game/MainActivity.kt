@@ -281,7 +281,7 @@ class MainActivity : Activity() {
 
     private fun initSound() {
         soundPool = SoundPool.Builder().setMaxStreams(4).build()
-        for (name in listOf("click", "toggle", "case", "win", "lose", "reward", "daily")) {
+        for (name in listOf("click", "toggle", "case_open", "win", "lose", "reward", "daily")) {
             val id = resources.getIdentifier(name, "raw", packageName)
             if (id != 0) soundIds[name] = soundPool!!.load(this, id, 1)
         }
@@ -562,7 +562,7 @@ class MainActivity : Activity() {
     private fun caseAnimation(id: String) {
         val (sk, b) = openCase(id)
         if (sk == null || b == null) return
-        play("case")
+        play("case_open")
         val token = modalToken
         val roll = text("", 15f, Palette.ACCENT)
         openModal {
