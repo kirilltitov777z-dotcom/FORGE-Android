@@ -35,7 +35,7 @@ jobs:
           FORGE_STORE_PASS: forge123
           FORGE_KEY_ALIAS: forge
           FORGE_KEY_PASS: forge123
-        run: ./gradlew assembleRelease --no-daemon
+        run: bash ./gradlew assembleRelease --no-daemon
 
       - name: Upload APK as artifact
         uses: actions/upload-artifact@v4
