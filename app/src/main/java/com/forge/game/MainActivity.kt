@@ -357,7 +357,7 @@ class MainActivity : Activity() {
         refreshHeader()
     }
 
-    private fun openModal(build: (LinearLayout) -> Unit) {
+    private fun openModal(build: LinearLayout.() -> Unit) {
         modalToken++
         modalCard.removeAllViews()
         build(modalCard)
@@ -549,13 +549,13 @@ class MainActivity : Activity() {
                 val bar = View(this@MainActivity).apply { setBackgroundColor(Palette.rarity(rarities[i])) }
                 row.addView(bar, LinearLayout.LayoutParams(0, dp(8f), 1f))
                 row.addView(text("${(p * 100).roundToInt()}%", 11f, Palette.MUTED))
-                it.addView(row)
+                addView(row)
             }
-            it.addView(text("Скинов: ${b.pool.size}", 11f, Palette.MUTED))
+            addView(text("Скинов: ${b.pool.size}", 11f, Palette.MUTED))
             val row = horizontal()
             row.addView(button("Открыть за ${fmt(b.price)} ₽") { caseAnimation(id) })
             row.addView(button("Закрыть") { closeModal() })
-            it.addView(row)
+            addView(row)
         }
     }
 
@@ -567,7 +567,7 @@ class MainActivity : Activity() {
         val roll = text("", 15f, Palette.ACCENT)
         openModal {
             modalTitle(b.name, "Открытие кейса")
-            it.addView(roll)
+            addView(roll)
         }
         var step = 0
         fun tick() {
@@ -673,7 +673,7 @@ class MainActivity : Activity() {
         openModal {
             modalTitle("Ваш предмет", "Выберите скин из инвентаря")
             var i = 0
-            val items = inventory.mapNotNull { it to skin(it.skinId) }.sortedByDescending { it.second.value }
+            val items = inventory.mapNotNull { item -> skin(item.skinId)?.let { item to it } }.sortedByDescending { it.second.value }
             while (i < items.size) {
                 val row = horizontal()
                 val (item, sk) = items[i]
@@ -748,7 +748,7 @@ class MainActivity : Activity() {
     }
 
     private fun renderInventory() {
-        val items = inventory.mapNotNull { it to skin(it.skinId) }
+        val items = inventory.mapNotNull { item -> skin(item.skinId)?.let { item to it } }
         val head = horizontal()
         head.addView(text("ИНВЕНТАРЬ", 24f, Palette.TEXT), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         head.addView(text("ПРЕДМЕТОВ: ${items.size}", 12f, Palette.MUTED))
