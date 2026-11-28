@@ -638,7 +638,7 @@ class MainActivity : Activity() {
             seek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                 override fun onProgressChanged(s: SeekBar?, progress: Int, fromUser: Boolean) {
                     upChance = progress + 5
-                    w.setChance(upChance.toFloat())
+                    w.updateChance(upChance.toFloat())
                 }
                 override fun onStartTrackingTouch(s: SeekBar?) {}
                 override fun onStopTrackingTouch(s: SeekBar?) { render() }
@@ -730,7 +730,7 @@ class MainActivity : Activity() {
             if (token != modalToken) return
             if (step < 20) {
                 step++
-                wheel?.setChance(upChance * step / 20f)
+                wheel?.updateChance(upChance * step / 20f)
                 handler.postDelayed({ tick() }, 75L)
             } else {
                 val win = doUpgrade(upSourceUid, upTargetId, upChance, upMult)

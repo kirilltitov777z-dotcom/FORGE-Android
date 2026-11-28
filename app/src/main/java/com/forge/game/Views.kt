@@ -128,7 +128,7 @@ class CaseArtView(context: Context, private val hue: Int) : View(context) {
 class WheelView(context: Context, var chance: Float) : View(context) {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
-    fun setChance(value: Float) {
+    fun updateChance(value: Float) {
         chance = value.coerceIn(0f, 100f)
         invalidate()
     }
